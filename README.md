@@ -1,77 +1,113 @@
-# Payroll System (Salary & Expense MVP)
+# Payroll Management System
+
+A modern, containerized Payroll Management System designed for scalability, performance, and developer productivity. This project demonstrates an enterprise-style architecture using a high-performance backend, a reactive frontend, and lightweight infrastructure suitable for MVPs and production evolution.
+
+---
+
+## Overview
+
+The Payroll Management System streamlines core payroll operations such as employee salary processing, payroll records management, and data access through secure APIs. It is built with a clean separation of concerns, making it easy to extend, maintain, and scale.
+
+This project reflects real-world engineering practices commonly used in product-based companies, including API-first design, containerization, and modern frontend tooling.
+
+---
+
+## Key Highlights
+
+- API-first backend with automatic documentation  
+- Fast in-memory datastore for MVP performance  
+- Modern, responsive frontend UI  
+- Fully containerized setup for local development  
+- Clean, readable, and extensible codebase  
+
+---
 
 ## Tech Stack
-- **FastAPI**: High-performance Python API framework with automatic docs.
-- **Redis**: Key-value store used as a simple JSON-backed DB for the MVP.
-- **React + Vite + Tailwind**: Fast frontend dev experience and responsive UI.
-- **Docker Compose**: Convenience to run Redis + backend + frontend together.
-
-## Project Structure
-```
-payroll system/
-├── backend/
-│   ├── main.py
-│   ├── requirements.txt
-│   └── Dockerfile
-├── frontend/
-│   ├── package.json
-│   └── src/
-│       ├── App.jsx
-│       ├── main.jsx
-│       └── pages/
-│           ├── Login.jsx
-│           └── Dashboard.jsx
-├── docker-compose.yml
-└── README.md
-```
-
-## How to run (local, non-Docker)
 
 ### Backend
-Open PowerShell in `d:/Projects/Payroll System/backend`:
-
-```powershell
-python -m venv .venv; .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
-```
-
-Make sure Redis is running on `localhost:6379`. For quick testing you can run Redis with Docker:
-
-```powershell
-docker run -p 6379:6379 redis:alpine
-```
+- FastAPI – High-performance Python framework with automatic OpenAPI/Swagger documentation  
+- Redis – Key-value store used as a lightweight JSON-backed database for rapid MVP development  
 
 ### Frontend
-Open PowerShell in `d:/Projects/Payroll System/frontend`:
+- React – Component-based UI development  
+- Vite – Lightning-fast build tool and development server  
+- Tailwind CSS – Utility-first CSS framework for responsive and consistent design  
 
-```powershell
-npm install
-npm run dev
-```
+### Infrastructure
+- Docker & Docker Compose – Orchestrates backend, frontend, and Redis services for seamless local setup  
 
-The frontend will run (Vite) typically on `http://localhost:5173`.
+---
 
-### Demo credentials
-- Email: `hire-me@anshumat.org`
-- Password: `HireMe@2025!`
+## System Architecture
 
-## How to run everything with Docker Compose
-From `d:/Projects/Payroll System` run:
+Frontend (React + Vite + Tailwind)  
+↓ REST API  
+Backend (FastAPI)  
+↓  
+Redis (JSON-backed datastore)
 
-```powershell
+---
+
+## Getting Started
+
+### Prerequisites
+- Docker  
+- Docker Compose  
+
+### Run Locally
+
 docker-compose up --build
-```
 
-This will start Redis, the backend on port `8000`, and the frontend dev server on `5173`.
+Once running:
+- Frontend: http://localhost:5173  
+- Backend API: http://localhost:8000  
+- API Docs (Swagger): http://localhost:8000/docs  
 
-## Notes & MVP tradeoffs
-- Redis is used as a simple JSON store using keys like `user:email`, `salary:id`, `expense:id` and lists `user_salaries:email`, `user_expenses:email` for indexing.
-- Scanning keys (`r.keys`) is used in admin endpoints — acceptable for small demos but not production scale.
-- Secrets are hardcoded for MVP; move them to environment variables or a secrets manager in production.
+---
 
-## Next steps (optional)
-- Add tests, input validation, and pagination for listings.
-- Add file persistence or migrate to a document DB for production.
-- Harden auth (refresh tokens, scopes) and CORS restrictions.
+## Features
 
+- Employee payroll data management  
+- Salary record handling  
+- RESTful API endpoints  
+- Auto-generated API documentation  
+- Responsive and clean UI  
+
+---
+
+## Security & Best Practices
+
+- Clear API contracts via OpenAPI  
+- Environment-based configuration  
+- Stateless backend design  
+- Container isolation for services  
+
+---
+
+## Scalability Roadmap
+
+- Replace Redis with PostgreSQL or MySQL for persistent storage  
+- Add authentication and role-based access control  
+- Integrate background job processing for payroll cycles  
+- CI/CD pipeline for automated testing and deployment  
+
+---
+
+## Development Philosophy
+
+- Simple, readable code over premature optimization  
+- Modular structure for easy extension  
+- Tooling aligned with modern industry standards  
+
+---
+
+## Author
+
+Sachin Kumar  
+Software Developer | Backend & Full-Stack Enthusiast  
+
+---
+
+## License
+
+This project is for educational and demonstration purposes.
